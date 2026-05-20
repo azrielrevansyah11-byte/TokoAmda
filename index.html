@@ -1,0 +1,340 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amda Store – Sepatu, Baju & Celana Olahraga</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text">AMDA<span>STORE</span></div>
+    </div>
+    <nav class="nav-main">
+      <button class="nav-link active" onclick="showHome()">Home</button>
+      <div class="nav-dropdown">
+        <button class="nav-link">Sepatu <i class="fas fa-chevron-down"></i></button>
+        <div class="dropdown-menu">
+          <div class="drop-section">Tipe</div>
+          <button class="drop-item" onclick="navigateTo('sepatu','all','all')">Semua Sepatu</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','all','sekolah')">Sepatu Sekolah</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','all','running')">Sepatu Running</button>
+          <div class="drop-divider"></div>
+          <div class="drop-section">Brand</div>
+          <button class="drop-item" onclick="navigateTo('sepatu','nike','all')">Nike</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','adidas','all')">Adidas</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','puma','all')">Puma</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','newbalance','all')">New Balance</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','ortus','all')">Ortus</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','hoka','all')">Hoka</button>
+          <button class="drop-item" onclick="navigateTo('sepatu','mills','all')">Mills</button>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-link">Baju <i class="fas fa-chevron-down"></i></button>
+        <div class="dropdown-menu">
+          <button class="drop-item" onclick="navigateTo('baju','all','all')">Semua Baju</button>
+          <button class="drop-item" onclick="navigateTo('baju','all','lari')">Baju Lari</button>
+          <button class="drop-item" onclick="navigateTo('baju','all','kaos')">Kaos Biasa</button>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <button class="nav-link">Celana <i class="fas fa-chevron-down"></i></button>
+        <div class="dropdown-menu">
+          <button class="drop-item" onclick="navigateTo('celana','all','all')">Semua Celana</button>
+          <button class="drop-item" onclick="navigateTo('celana','all','lari')">Celana Lari</button>
+          <button class="drop-item" onclick="navigateTo('celana','all','biasa')">Celana Biasa</button>
+        </div>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Cari produk..." class="search-box" oninput="handleSearch()"/>
+        <i class="fas fa-search search-icon"></i>
+      </div>
+      <button class="cart-icon-btn" id="cartToggle" aria-label="Keranjang">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </button>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="mob-item" onclick="showHome();closeMobile()">Home</button>
+  <div class="mob-group">Sepatu</div>
+  <button class="mob-item sub" onclick="navigateTo('sepatu','all','all');closeMobile()">Semua Sepatu</button>
+  <button class="mob-item sub" onclick="navigateTo('sepatu','all','sekolah');closeMobile()">Sepatu Sekolah</button>
+  <button class="mob-item sub" onclick="navigateTo('sepatu','all','running');closeMobile()">Sepatu Running</button>
+  <div class="mob-group">Baju</div>
+  <button class="mob-item sub" onclick="navigateTo('baju','all','all');closeMobile()">Semua Baju</button>
+  <button class="mob-item sub" onclick="navigateTo('baju','all','lari');closeMobile()">Baju Lari</button>
+  <button class="mob-item sub" onclick="navigateTo('baju','all','kaos');closeMobile()">Kaos Biasa</button>
+  <div class="mob-group">Celana</div>
+  <button class="mob-item sub" onclick="navigateTo('celana','all','all');closeMobile()">Semua Celana</button>
+  <button class="mob-item sub" onclick="navigateTo('celana','all','lari');closeMobile()">Celana Lari</button>
+  <button class="mob-item sub" onclick="navigateTo('celana','all','biasa');closeMobile()">Celana Biasa</button>
+</div>
+
+<section class="hero" id="heroSection">
+  <div class="hero-bg-text">AMDA</div>
+  <div class="hero-container">
+    <div class="hero-left">
+      <div class="hero-tag"><span class="pulse-dot"></span> Koleksi Terbaru 2026</div>
+      <h1 class="hero-title">Live Your Life.<br/><em>With</em><br/>Amda  Strore.</h1>
+      <p class="hero-desc">Sepatu, baju & celana olahraga pilihan dari brand terpercaya. Harga terbaik, kualitas premium.</p>
+      <div class="hero-btns">
+        </button>
+        <button class="btn-outline" onclick="navigateTo('baju','all','all')">
+          Lihat Koleksi <i class="fas fa-arrow-down"></i>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>32+</strong><span>Produk</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><strong>6</strong><span>Brand</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><strong>5K+</strong><span>Pelanggan</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-wrap">
+        <img src="https://th.bing.com/th/id/OIP._9q28HGLXIbEZ3XFVdru3QHaFj?w=245&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Featured Shoe" class="hero-main-img"/>
+        <div class="hero-float hero-float-1"><i class="fas fa-star"></i> Best Seller</div>
+        <div class="hero-ring"></div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-marquee">
+    <div class="marquee-track">
+      <span>NIKE</span><span class="dot-sep">·</span>
+      <span>ADIDAS</span><span class="dot-sep">·</span>
+      <span>PUMA</span><span class="dot-sep">·</span>
+      <span>NEW BALANCE</span><span class="dot-sep">·</span>
+      <span>HOKA</span><span class="dot-sep">·</span>
+      <span>ORTUS</span><span class="dot-sep">·</span>
+      <span>MILLS</span><span class="dot-sep">·</span>
+      <span>NIKE</span><span class="dot-sep">·</span>
+      <span>ADIDAS</span><span class="dot-sep">·</span>
+      <span>PUMA</span><span class="dot-sep">·</span>
+      <span>NEW BALANCE</span><span class="dot-sep">·</span>
+      <span>HOKA</span><span class="dot-sep">·</span>
+      <span>ORTUS</span><span class="dot-sep">·</span>
+      <span>MILLS</span>
+    </div>
+  </div>
+
+  <div class="hero-cats">
+    <div class="cat-card" onclick="navigateTo('sepatu','all','all')">
+      <div class="cat-icon"><i class="fas fa-shoe-prints"></i></div>
+      <div class="cat-info"><strong>Sepatu</strong><span>7 brand</span></div>
+      <i class="fas fa-arrow-right cat-arrow"></i>
+    </div>
+    <div class="cat-card" onclick="navigateTo('baju','all','all')">
+      <div class="cat-icon"><i class="fas fa-tshirt"></i></div>
+      <div class="cat-info"><strong>Baju</strong><span>Lari & Casual</span></div>
+      <i class="fas fa-arrow-right cat-arrow"></i>
+    </div>
+    <div class="cat-card" onclick="navigateTo('celana','all','all')">
+      <div class="cat-icon"><i class="fas fa-male"></i></div>
+      <div class="cat-info"><strong>Celana</strong><span>Lari & Biasa</span></div>
+      <i class="fas fa-arrow-right cat-arrow"></i>
+    </div>
+  </div>
+</section>
+
+<section class="product-section" id="productSection" style="display:none">
+  <div class="section-container">
+    <div class="section-header">
+      <div>
+        <div class="breadcrumb" id="breadcrumb">Home</div>
+        <h2 class="section-title" id="sectionTitle">Produk</h2>
+        <p class="section-count" id="sectionCount"></p>
+      </div>
+      <div class="section-controls">
+        <select class="sort-select" id="sortSelect" onchange="applySort()">
+          <option value="default">Urutkan: Default</option>
+          <option value="price-asc">Harga: Terendah</option>
+          <option value="price-desc">Harga: Tertinggi</option>
+          <option value="discount">Diskon Terbesar</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filterSepatu" style="display:none">
+      <div class="filter-group">
+        <span class="filter-lbl"><i class="fas fa-sliders-h"></i> Tipe:</span>
+        <button class="pill active" data-ftype="cat" data-fval="all">Semua</button>
+        <button class="pill" data-ftype="cat" data-fval="sekolah"><i class="fas fa-school"></i> Sekolah</button>
+        <button class="pill" data-ftype="cat" data-fval="running"><i class="fas fa-running"></i> Running</button>
+      </div>
+      <div class="filter-group">
+        <span class="filter-lbl">Brand:</span>
+        <button class="pill active" data-ftype="brand" data-fval="all">Semua</button>
+        <button class="pill" data-ftype="brand" data-fval="nike">Nike</button>
+        <button class="pill" data-ftype="brand" data-fval="adidas">Adidas</button>
+        <button class="pill" data-ftype="brand" data-fval="puma">Puma</button>
+        <button class="pill" data-ftype="brand" data-fval="newbalance">New Balance</button>
+        <button class="pill" data-ftype="brand" data-fval="ortus">Ortus</button>
+        <button class="pill" data-ftype="brand" data-fval="hoka">Hoka</button>
+        <button class="pill" data-ftype="brand" data-fval="mills">Mills</button>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filterBaju" style="display:none">
+      <div class="filter-group">
+        <span class="filter-lbl"><i class="fas fa-sliders-h"></i> Tipe:</span>
+        <button class="pill active" data-ftype="cat" data-fval="all">Semua Baju</button>
+        <button class="pill" data-ftype="cat" data-fval="lari"><i class="fas fa-running"></i> Baju Lari</button>
+        <button class="pill" data-ftype="cat" data-fval="kaos"><i class="fas fa-tshirt"></i> Kaos Biasa</button>
+      </div>
+    </div>
+
+    <div class="filter-row" id="filterCelana" style="display:none">
+      <div class="filter-group">
+        <span class="filter-lbl"><i class="fas fa-sliders-h"></i> Tipe:</span>
+        <button class="pill active" data-ftype="cat" data-fval="all">Semua Celana</button>
+        <button class="pill" data-ftype="cat" data-fval="lari"><i class="fas fa-running"></i> Celana Lari</button>
+        <button class="pill" data-ftype="cat" data-fval="biasa"><i class="fas fa-male"></i> Celana Biasa</button>
+      </div>
+    </div>
+
+    <div class="discount-banner" id="discountBanner" style="display:none">
+      <i class="fas fa-fire"></i>
+      <span id="discountBannerText">Ada produk diskon! Jangan sampai kehabisan.</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <i class="fas fa-box-open"></i>
+      <p>Produk tidak ditemukan</p>
+      <button class="btn-primary" onclick="resetFilters()">Reset Filter</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal-backdrop" id="productModalBg">
+  <div class="product-modal" id="productModal">
+    <button class="modal-close-btn" id="productModalClose"><i class="fas fa-times"></i></button>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-top">
+    <h3><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h3>
+    <button class="close-btn" id="closeCart"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-body">
+    <div class="cart-empty-state" id="cartEmptyState">
+      <i class="fas fa-shopping-cart"></i>
+      <p>Keranjang masih kosong</p>
+    </div>
+    <div id="cartItemsContainer"></div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <strong id="cartTotalDisplay">Rp 0</strong>
+    </div>
+    <button class="btn-checkout" id="openCheckoutBtn">
+      <i class="fab fa-whatsapp"></i> Checkout via WhatsApp
+    </button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="checkoutBg">
+  <div class="checkout-modal" id="checkoutModal">
+    <button class="modal-close-btn" id="checkoutClose"><i class="fas fa-times"></i></button>
+    <h3 class="checkout-title"><i class="fas fa-receipt"></i> Konfirmasi Pesanan</h3>
+    <p class="checkout-sub">Lengkapi data di bawah untuk melanjutkan ke WhatsApp</p>
+    <div class="form-field">
+      <label><i class="fas fa-user"></i> Nama Lengkap</label>
+      <input type="text" id="coName" placeholder="Masukkan nama lengkap kamu"/>
+    </div>
+    <div class="form-field">
+      <label><i class="fas fa-phone"></i> No. WhatsApp</label>
+      <input type="tel" id="coPhone" placeholder="08xxxxxxxxxx"/>
+    </div>
+    <div class="form-field">
+      <label><i class="fas fa-map-marker-alt"></i> Alamat Pengiriman</label>
+      <textarea id="coAddress" rows="3" placeholder="Alamat lengkap termasuk kota & kode pos"></textarea>
+    </div>
+    <div class="form-field">
+      <label><i class="fas fa-credit-card"></i> Metode Pembayaran</label>
+      <select id="coPayment">
+        <option value="COD">COD (Bayar di Tempat)</option>
+      </select>
+    </div>
+    <div class="order-recap" id="orderRecap"></div>
+    <div class="checkout-actions">
+      <button class="btn-outline" id="backToCartBtn">← Kembali</button>
+      <button class="btn-wa" id="sendWaBtn"><i class="fab fa-whatsapp"></i> Kirim ke WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastText">Berhasil!</span>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:12px">
+        <div class="logo-mark">A</div>
+        <div class="logo-text">AMDA<span>STORE</span></div>
+      </div>
+      <p>Toko olahraga terpercaya. Sepatu, baju, dan celana untuk aktivitas lari dan sekolah kamu.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Kategori</h4>
+      <a href="#" onclick="navigateTo('sepatu','all','sekolah')">Sepatu Sekolah</a>
+      <a href="#" onclick="navigateTo('sepatu','all','running')">Sepatu Running</a>
+      <a href="#" onclick="navigateTo('baju','all','lari')">Baju Lari</a>
+      <a href="#" onclick="navigateTo('baju','all','kaos')">Kaos Biasa</a>
+      <a href="#" onclick="navigateTo('celana','all','lari')">Celana Lari</a>
+      <a href="#" onclick="navigateTo('celana','all','biasa')">Celana Biasa</a>
+    </div>
+    <div class="footer-col">
+      <h4>Brand Sepatu</h4>
+      <a href="#" onclick="navigateTo('sepatu','nike','all')">Nike</a>
+      <a href="#" onclick="navigateTo('sepatu','adidas','all')">Adidas</a>
+      <a href="#" onclick="navigateTo('sepatu','puma','all')">Puma</a>
+      <a href="#" onclick="navigateTo('sepatu','hoka','all')">Hoka</a>
+      <a href="#" onclick="navigateTo('sepatu','mills','all')">Mills</a>
+      <a href="#" onclick="navigateTo('sepatu','ortus','all')">Ortus</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hubungi Kami</h4>
+      <p><i class="fab fa-whatsapp"></i> 081959332504</p>
+      <p><i class="fab fa-instagram"></i> @pangeran_curug</p>
+      <p><i class="fab fa-tiktok"></i> @ancaman.mas.f</p>
+      <p><i class="fas fa-map-marker-alt"></i> Benua Sukem-Ciakar</p>
+      <p><i class="fas fa-clock"></i> Sen–Sab, 08.00–21.00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Amda Store. All rights reserved.</span>
+    <span>Made with <i class="fas fa-heart" style="color:#e53"></i> in Tangerang</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
